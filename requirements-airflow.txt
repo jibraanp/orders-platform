@@ -1,0 +1,8 @@
+# Install in its own virtual environment (Airflow pins many dependencies).
+# For a reproducible install, use the official constraints file, e.g.:
+#   pip install "apache-airflow==3.1.*" --constraint \
+#     "https://raw.githubusercontent.com/apache/airflow/constraints-3.1.0/constraints-3.12.txt"
+apache-airflow>=3.0,<4
+duckdb>=1.0
+dbt-core>=1.8,<2
+dbt-duckdb>=1.8,<2

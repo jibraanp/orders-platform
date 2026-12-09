@@ -1,0 +1,13 @@
+# dbt looks for profiles.yml in the current directory first, so run dbt from the repo root.
+# Both targets are local DuckDB files: no warehouse account needed.
+orders_platform:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: orders_dev.duckdb
+      threads: 4
+    prod:
+      type: duckdb
+      path: orders_prod.duckdb
+      threads: 4

@@ -1,0 +1,24 @@
+version: 2
+
+sources:
+  - name: shop
+    description: Raw orders export from the shop. DuckDB reads it straight from the CSV.
+    meta:
+      external_location: "data/{name}.csv"
+    tables:
+      - name: raw_orders
+        description: >
+          One row per version of an order. When an order changes (e.g. a discount is applied)
+          the export gets a new row with a later updated_at. QA test orders use @test.com emails.
+        columns:
+          - name: order_id
+            description: Order identifier. Not unique in this table (see above).
+          - name: customer_id
+          - name: email
+            description: Customer email. Empty for guest checkouts.
+          - name: order_ts
+            description: When the order was placed (UK time).
+          - name: amount_pence
+            description: Order total in pence.
+          - name: updated_at
+            description: When this version of the order was written.
