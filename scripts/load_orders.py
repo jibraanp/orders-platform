@@ -25,11 +25,26 @@ def main() -> None:
     with open(incoming, newline="") as f:
         rows = list(csv.DictReader(f))
 
-    with open(RAW, "a", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=rows[0].keys())
-        writer.writerows(rows)
+    with open(RAW, newline="") as f:
+        reader = csv.DictReader(f)
+        fieldnames = reader.fieldnames
+        existing_rows = list(reader)
 
-    print(f"Loaded {len(rows)} rows for {args.date}")
+    existing_keys = {
+        tuple(row.get(fieldname) for fieldname in fieldnames)
+        for row in existing_rows
+    }
+    new_rows = [
+        row
+        for row in rows
+        if tuple(row.get(fieldname) for fieldname in fieldnames) not in existing_keys
+    ]
+
+    with open(RAW, "a", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=fieldnames)
+        writer.writerows(new_rows)
+
+    print(f"Loaded {len(new_rows)} rows for {args.date}")
 
 
 if __name__ == "__main__":
