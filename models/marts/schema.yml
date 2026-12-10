@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: fct_daily_revenue
+    description: Daily order count and revenue based on the latest cleaned order version.
+    columns:
+      - name: order_date
+        description: Date the order was placed.
+        tests:
+          - not_null
+          - unique
+      - name: orders
+        description: Number of distinct cleaned orders for the date.
+        tests:
+          - not_null
+      - name: revenue_gbp
+        description: Revenue in pounds, rounded to two decimal places.
+        tests:
+          - not_null

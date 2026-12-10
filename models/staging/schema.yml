@@ -1,0 +1,20 @@
+version: 2
+
+models:
+  - name: stg_orders
+    description: Clean, deduplicated orders. Test orders are excluded and one latest row is retained per order.
+    columns:
+      - name: order_id
+        description: Unique order identifier.
+        tests:
+          - not_null
+          - unique
+      - name: amount_pence
+        tests:
+          - not_null
+      - name: amount_gbp
+        tests:
+          - not_null
+      - name: order_date
+        tests:
+          - not_null
